@@ -98,5 +98,5 @@ function homeOpen(){
 }
 function homeClose(){const o=document.getElementById('homeOv'); if(o)o.remove();}
 function homeSetRoom(d){ const t=Math.max(14,Math.min(30,homeRoom()+d)); try{store.set('mpp-room',String(t));}catch(e){}
-  const el=document.getElementById('homeT'); if(el)el.textContent=(t>0?'+':'')+t+'°'; S.setIdx=0; paintMain(); if(S.screen==='prof')profPaint(); }
-function homeSetBed(v){ try{store.set('mpp-bed',v);}catch(e){} paintMain(); if(S.screen==='prof')profPaint(); }
+  const el=document.getElementById('homeT'); if(el)el.textContent=(t>0?'+':'')+t+'°'; S.setIdx=0; paintMain(); if(S.screen==='prof')profPaint(); if(typeof notifSync==='function')notifSync(); }
+function homeSetBed(v){ try{store.set('mpp-bed',v);}catch(e){} paintMain(); if(S.screen==='prof')profPaint(); if(typeof notifSync==='function')notifSync(); }

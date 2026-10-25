@@ -1,0 +1,18 @@
+{
+  "appId": "ru.lookaboo.app",
+  "appName": "Lookaboo",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#FCF7F0"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_lookaboo",
+      "iconColor": "#C4613C"
+    },
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "LIGHT"
+    }
+  }
+}

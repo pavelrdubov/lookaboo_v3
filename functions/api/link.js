@@ -6,7 +6,11 @@
 const ABC='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // без похожих 0/O, 1/l/I
 function newId(n){const b=crypto.getRandomValues(new Uint8Array(n));return Array.from(b,x=>ABC[x%ABC.length]).join('');}
 
-export async function onRequestPost({request,env}){
+/* приложение на Android открывает сайт с адреса https://localhost — разрешаем ему создавать короткие ссылки */
+const CORS={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'};
+export async function onRequestOptions(){ return new Response(null,{status:204,headers:CORS}); }
+export async function onRequestPost(ctx){ const r=await post(ctx); const h=new Headers(r.headers); for(const k in CORS)h.set(k,CORS[k]); return new Response(r.body,{status:r.status,headers:h}); }
+async function post({request,env}){
   if(!env.LINKS)return new Response('KV LINKS не подключено',{status:501});
   let body=null; try{body=await request.json();}catch(e){}
   const k=body&&body.k==='sizes'?'sizes':'list', d=body&&typeof body.d==='string'?body.d:'';

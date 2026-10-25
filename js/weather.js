@@ -98,6 +98,7 @@ async function fetchWeather(lat,lon,skipGeo){
     S.weather=codeToScene(S.wcode,S.temp);
     S.live=true; S.wx='live';
     S.hourly=j.hourly||null; walkSaveNow();             // почасовой прогноз — выбрать время прогулки (js/walk.js)
+    if(typeof notifSync==='function')notifSync();       // в приложении — пересобрать уведомления по новому прогнозу (js/native.js)
     const tr=document.getElementById('trange'); if(tr)tr.value=S.temp;
     const tl=document.getElementById('tLabel'); if(tl)tl.textContent=(S.temp>0?'+':'')+S.temp+'°';
   }catch(e){ S.live=false; S.wx='fail'; S.wxErr='Погодный сервис недоступен с этой страницы'; }

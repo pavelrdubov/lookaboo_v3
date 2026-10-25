@@ -237,10 +237,10 @@ async function shortLink(kind,data,longUrl){
   if(!/^https?:/.test(location.protocol))return longUrl;
   try{
     const ac=new AbortController(), t=setTimeout(()=>ac.abort(),4000);
-    const r=await fetch('/api/link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:kind,d:data}),signal:ac.signal});
+    const r=await fetch(siteOrigin()+'/api/link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({k:kind,d:data}),signal:ac.signal});
     clearTimeout(t);
     if(!r.ok)return longUrl;
-    const j=await r.json(); return j&&j.id?location.origin+'/l/'+j.id:longUrl;
+    const j=await r.json(); return j&&j.id?siteOrigin()+'/l/'+j.id:longUrl;
   }catch(e){ return longUrl; }
 }
 /* поделиться ссылкой; если телефон не дал открыть «Поделиться» после ожидания сервера — показываем ссылку с кнопкой */
@@ -257,11 +257,11 @@ function listLinkData(){
   const payload={v:1,nm:kidName(k)||'',sz:sizeFor(heightNow()),z:sizesData(),it};
   return encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(payload)))));
 }
-function buildListLink(){ return location.origin+location.pathname+'#list='+listLinkData(); }
+function buildListLink(){ return siteBase()+'#list='+listLinkData(); }
 async function copyListLink(){
   if(!wishOutIds().length){toast('Список пуст');return;}
   const d=listLinkData();
-  const url=await shortLink('list',d,location.origin+location.pathname+'#list='+d);
+  const url=await shortLink('list',d,siteBase()+'#list='+d);
   shareUrl('Список Lookaboo',url);
 }
 function sharedFromHash(){

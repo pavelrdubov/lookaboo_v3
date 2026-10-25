@@ -50,7 +50,7 @@ function accTable(T,cur,unit){
     +T.map((t,i)=>`<tr class="${t[1]===cur?'cur':''}"><td>${ageSpan(t[0],T[i+1]&&T[i+1][0])}</td><td>${t[1]}</td></tr>`).join('')+`</tbody></table>`;}
 async function copySizesLink(){
   const d=encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(sizesData())))));
-  const url=await shortLink('sizes',d,location.origin+location.pathname+'#sizes='+d);
+  const url=await shortLink('sizes',d,siteBase()+'#sizes='+d);
   shareUrl('Размеры Lookaboo',url);
 }
 function sizesFromHash(){const m=(location.hash||'').match(/sizes=([^&]+)/);if(!m)return null;

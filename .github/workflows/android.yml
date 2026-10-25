@@ -1,0 +1,64 @@
+# Собирает Android-приложение (app/) при каждом изменении в main и выкладывает APK
+# на страницу релиза «android-latest»: https://github.com/pavelrdubov/lookaboo_v3/releases/tag/android-latest
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Сайт → приложение
+        working-directory: app
+        run: |
+          npm ci
+          node copy-web.js
+          npx cap sync android
+
+      - name: Сборка APK
+        working-directory: app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../lookaboo.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lookaboo-apk
+          path: lookaboo.apk
+
+      - name: Выложить в релиз android-latest
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Lookaboo для Android (тестовая сборка)
+          prerelease: true
+          make_latest: false
+          files: lookaboo.apk
+          body: |
+            Тестовая сборка приложения Lookaboo для Android — собирается сама после каждого изменения в main.
+            Скачайте lookaboo.apk на телефон и откройте его (разрешите установку из этого источника).
+            Сборка ${{ github.run_number }}, коммит ${{ github.sha }}.
