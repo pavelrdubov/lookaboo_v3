@@ -273,7 +273,7 @@ function lookNotes(items,eff){
   else if(eff>=7)add('muslin','накрыть, если подует',3);
   if(eff<=6)add('blanket','поверх комбинезона',3);
   add('ovFleece',eff<=1?'флис — тёплый слой, дышит':'флис вместо свитера',6);
-  if(eff>=11&&eff<=16)add('hat','тонкая шапочка — до +16',4);
+  if(eff>=11&&typeof hatMax==='function')add('hat',`тонкая шапочка — до +${hatMax()}`,4);
   if(eff<=-5){ add('hatWarm','закрывает уши',4); add('socks','тёплые — стопы мёрзнут первыми',3); }
   if(eff<=1)add('slipKnit','вязаный — греет под комбинезоном',3);
   if(S.ctx==='car')add('cardigan','до машины, в машине снять',7);
