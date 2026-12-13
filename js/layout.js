@@ -103,7 +103,8 @@ function solveLayout(items,tpl,W,H,arch,noteKeys,swapTo){
   let g=1;                                           // общий масштаб
   const M=6, GAP=Math.min(W,H)*.05;
   const dims=r=>{r.w=r.w0*g; r.h=r.h0*g;};
-  const allow=(a,b)=>.08*Math.min(a.w*a.h,b.w*b.h);
+  // лёгкий нахлёст можно, но дождевик прозрачный — сквозь него видно соседнюю вещь, поэтому с ним без нахлёста
+  const allow=(a,b)=>((a.key==='raincover'||b.key==='raincover')?.025:.08)*Math.min(a.w*a.h,b.w*b.h);
   const gapOf=(a,b)=>Math.max(Math.abs(a.x-b.x)-(a.w+b.w)/2,Math.abs(a.y-b.y)-(a.h+b.h)/2);
   const clamp=r=>{
     r.x=Math.max(M+r.w/2,Math.min(W-M-r.w/2,r.x)); r.y=Math.max(M+r.h/2,Math.min(H-M-r.h/2,r.y));

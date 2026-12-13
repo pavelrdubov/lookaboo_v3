@@ -154,7 +154,10 @@ function lookWithImgs(list){
   const feetOK=list.some(x=>FOOTED.includes(x[0])&&L[x[0]]&&!/nofeet/.test(L[x[0]]));
   const sockL=effTemp()<=5?'тёплые пинетки':'носки или пинетки';
   if(!feetOK&&!list.some(x=>x[0]==='socks')&&effTemp()<=22)list=list.concat([['socks',sockL]]);
-  const DROP=['socks','mittens','toy','muslin','blanket'];
+  // дождевик и крем — на картинке что-то одно (второе остаётся строкой под образом): дождь скоро или идёт — дождевик, иначе крем
+  if(list.some(x=>x[0]==='raincover'||x[0]==='umbrella')&&list.some(x=>x[0]==='spf'))list=list.filter(x=>x[0]!=='spf');
+  // на коллаже не больше 5 вещей: сначала убираем мелочь, носки — только если стопу закрывает другая вещь
+  const DROP=['toy','mittens','muslin','blanket','spf','socks'];
   for(const k of DROP){ if(list.length<=5)break; if(S.ctx==='car'&&k==='blanket')continue; if(k==='socks'&&!feetOK)continue; list=list.filter(x=>x[0]!==k); }
   L=lookImgs(list.map(x=>x[0]));
   // после пересборки могла выпасть другая картинка комбинезона — ещё раз проверяем стопы
